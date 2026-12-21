@@ -366,7 +366,7 @@
     },
     {
       "round_id": "RT-CRON-2026-11-04_03:14",
-      "status": "IN_PROGRESS",
+      "status": "INCOMPLETE",
       "initiator": {
         "actual_start_utc": "2026-11-04T10:56:40.000Z",
         "cron_jitter_ms": 27760000,
@@ -378,7 +378,8 @@
       "summary": {
         "total_roundtrip_ms": null,
         "stations_count": 3,
-        "round_completed_at_utc": null
+        "round_completed_at_utc": null,
+        "note": "Cycle did not reach initiator or terminated prematurely"
       },
       "stations": [
         {
@@ -415,6 +416,63 @@
           "dispatched_next_at_utc": null,
           "metrics": {
             "queue_delay_ms": 10594,
+            "execution_ms": 0,
+            "dispatch_out_ms": 0
+          }
+        }
+      ]
+    },
+    {
+      "round_id": "RT-MANUAL-2026-12-21_08:38",
+      "status": "IN_PROGRESS",
+      "initiator": {
+        "actual_start_utc": "2026-12-21T08:38:50.000Z",
+        "cron_jitter_ms": 0,
+        "repo": "kreier/roundtrip",
+        "scheduled_time_utc": "2026-12-21T08:38:50.000Z",
+        "station_id": "station-kreier",
+        "trigger_type": "MANUAL"
+      },
+      "summary": {
+        "total_roundtrip_ms": null,
+        "stations_count": 3,
+        "round_completed_at_utc": null
+      },
+      "stations": [
+        {
+          "sequence": 0,
+          "station_id": "station-kreier",
+          "repo": "kreier/roundtrip",
+          "received_at_utc": null,
+          "workflow_started_at_utc": null,
+          "deploy_completed_at_utc": null,
+          "dispatched_next_at_utc": "2026-12-21T08:39:17.400Z",
+          "metrics": {
+            "execution_ms": 0
+          }
+        },
+        {
+          "sequence": 1,
+          "station_id": "station-aikenf",
+          "repo": "aikenf/roundtrip",
+          "received_at_utc": null,
+          "workflow_started_at_utc": null,
+          "deploy_completed_at_utc": null,
+          "dispatched_next_at_utc": "2026-12-21T08:39:55.589Z",
+          "metrics": {
+            "execution_ms": 0
+          }
+        },
+        {
+          "sequence": 2,
+          "station_id": "station-flynn0",
+          "repo": "flynn0/roundtrip",
+          "received_at_utc": "2026-12-21T08:39:55.589Z",
+          "workflow_started_at_utc": "2026-12-21T08:40:10.000Z",
+          "deploy_completed_at_utc": null,
+          "dispatched_next_at_utc": null,
+          "metrics": {
+            "queue_delay_ms": 14411,
             "execution_ms": 0,
             "dispatch_out_ms": 0
           }
